@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Share Your Feedback | FeedbackIQ</title>
+  <link rel="stylesheet" href="/assets/style.css">
+  <style>
+    .submit-page {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 24px;
+      background-color: var(--bg-primary);
+    }
+    .submit-card {
+      width: 100%;
+      max-width: 540px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 32px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+      animation: fadeInUp 0.4s ease-out;
+    }
+    .submit-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .submit-header h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .submit-header p {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      margin-top: 8px;
+    }
+    .star-rating {
+      display: flex;
+      flex-direction: row-reverse;
+      justify-content: flex-end;
+      gap: 6px;
+      margin-top: 6px;
+      font-size: 2rem;
+    }
+    .star-rating input {
+      display: none;
+    }
+    .star-rating label {
+      color: #2D2D44;
+      cursor: pointer;
+      transition: color 0.15s ease, transform 0.1s ease;
+    }
+    .star-rating label:hover {
+      transform: scale(1.15);
+    }
+    .star-rating input:checked ~ label,
+    .star-rating label:hover,
+    .star-rating label:hover ~ label {
+      color: var(--accent-warning);
+    }
+    .btn-submit {
+      width: 100%;
+      padding: 12px;
+      font-size: 1rem;
+      font-weight: 600;
+      background-color: var(--accent-primary);
+      border-color: var(--accent-primary);
+      margin-top: 16px;
+    }
+    .btn-submit:hover {
+      background-color: var(--accent-glow);
+      border-color: var(--accent-glow);
+    }
+    .success-container {
+      display: none;
+      text-align: center;
+      padding: 24px 0;
+      animation: scaleIn 0.3s ease-out;
+    }
+    .success-checkmark {
+      width: 80px;
+      height: 80px;
+      margin: 0 auto 20px;
+      background-color: rgba(16, 185, 129, 0.1);
+      border: 3px solid var(--accent-success);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      color: var(--accent-success);
+      box-shadow: 0 0 16px rgba(16, 185, 129, 0.3);
+      animation: pulse-success 2s infinite;
+    }
+    .success-container h3 {
+      font-size: 1.5rem;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+    .success-container p {
+      color: var(--text-secondary);
+      margin-bottom: 24px;
+    }
+    
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    @keyframes scaleIn {
+      from {
+        transform: scale(0.9);
+        opacity: 0;
+      }
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="submit-page">
+    <div class="submit-card">
+      
+      <!-- Submission Form -->
+      <form id="feedbackForm">
+        <div class="submit-header">
+          <h1><span style="color: var(--accent-data);">✦</span> Share Your Feedback</h1>
+          <p>Submit reviews, ideas, or comments. Your feedback is analyzed instantly.</p>
+        </div>
+
+        <!-- Optional Name -->
+        <div class="form-group" style="margin-bottom: 18px;">
+          <label for="submitName">Name (Optional)</label>
+          <input type="text" id="submitName" class="form-control" placeholder="e.g. John Doe">
+        </div>
+
+        <!-- Category Dropdown -->
+        <div class="form-group" style="margin-bottom: 18px;">
+          <label for="submitCategory">Feedback Category</label>
+          <select id="submitCategory" class="form-control" required>
+            <option value="General">General Feedback</option>
+            <option value="Product">Product Feature</option>
+            <option value="Service">Customer Service</option>
+            <option value="Support">Technical Support</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <!-- CSS 1-5 Star selector -->
+        <div class="form-group" style="margin-bottom: 18px;">
+          <label>Rating</label>
+          <div class="star-rating">
+            <input type="radio" id="star5" name="rating" value="5" checked><label for="star5">★</label>
+            <input type="radio" id="star4" name="rating" value="4"><label for="star4">★</label>
+            <input type="radio" id="star3" name="rating" value="3"><label for="star3">★</label>
+            <input type="radio" id="star2" name="rating" value="2"><label for="star2">★</label>
+            <input type="radio" id="star1" name="rating" value="1"><label for="star1">★</label>
+          </div>
+        </div>
+
+        <!-- Feedback Textarea -->
+        <div class="form-group" style="margin-bottom: 24px;">
+          <label for="submitText">Feedback Details (Min 50 chars)</label>
+          <textarea id="submitText" class="form-control" rows="5" placeholder="Tell us about your experience..." required minlength="50"></textarea>
+          <div id="charCount" style="text-align: right; font-size: 0.75rem; color: var(--text-secondary); margin-top: 4px;">0 / 1000 characters (min 50)</div>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" class="btn btn-primary btn-submit">Submit Feedback</button>
+      </form>
+
+      <!-- Success Screen -->
+      <div id="successScreen" class="success-container">
+        <div class="success-checkmark">✓</div>
+        <h3>Feedback Received</h3>
+        <p>Thank you! Your feedback has been received and queued for immediate analysis.</p>
+        <button class="btn btn-secondary" onclick="resetForm()">Submit Another Response</button>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('feedbackForm');
+    const successScreen = document.getElementById('successScreen');
+    const textarea = document.getElementById('submitText');
+    const charCount = document.getElementById('charCount');
+
+    // Textarea character count check
+    textarea.addEventListener('input', () => {
+      const len = textarea.value.length;
+      charCount.textContent = `${len} / 1000 characters (min 50)`;
+      if (len >= 50) {
+        charCount.style.color = 'var(--accent-success)';
+      } else {
+        charCount.style.color = 'var(--text-secondary)';
+      }
+    });
+
+    // Form Submission
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById('submitName').value;
+      const category = document.getElementById('submitCategory').value;
+      const rating = document.querySelector('input[name="rating"]:checked').value;
+      const text = textarea.value;
+
+      if (text.length < 50) {
+        alert('Feedback text must be at least 50 characters.');
+        return;
+      }
+
+      try {
+        const response = await fetch('/api/submit-feedback', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({ name, category, rating, text })
+        });
+
+        if (response.ok) {
+          form.style.display = 'none';
+          successScreen.style.display = 'block';
+        } else {
+          const res = await response.json();
+          alert(res.error || 'Submission failed.');
+        }
+      } catch (err) {
+        console.error('Error submitting feedback:', err);
+        alert('Network error. Please try again.');
+      }
+    });
+
+    function resetForm() {
+      form.reset();
+      form.style.display = 'block';
+      successScreen.style.display = 'none';
+      charCount.textContent = '0 / 1000 characters (min 50)';
+      charCount.style.color = 'var(--text-secondary)';
+    }
+  </script>
+</body>
+</html>
